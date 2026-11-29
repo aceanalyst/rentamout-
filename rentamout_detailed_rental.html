@@ -1227,7 +1227,8 @@ async function load() {
     const { data: photos, error: photoError } = await db
       .from("vehicle_photos")
       .select("*")
-      .eq("vehicle_id", vehicleId);
+      .eq("vehicle_id", vehicleId)
+      .order("sort_order", { ascending: true });
 
     if (photoError) {
       console.warn("Could not load vehicle photos:", photoError.message);
