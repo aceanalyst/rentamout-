@@ -293,7 +293,7 @@ body .rentamout-menu-panel,body .account-menu{top:64px!important;right:10px!impo
   <section class="browse-filter-sticky" aria-label="Vehicle filters">
     <div class="browse-filter-bar">
       <button class="filters-open-button" type="button" id="openFilters" aria-haspopup="dialog" aria-controls="filtersSheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.2V19l-3.6-2v-4.8L4 5z"/></svg> Filters <span class="filter-count" id="activeFilterCount">0</span></button>
-      <label class="browse-sort-inline">Sort <select id="sort" aria-label="Sort by"><option value="newest">Recommended (newest)</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="rating">Highest owner rating</option><option value="year_desc">Year: newest first</option></select></label>
+      <label class="browse-sort-inline">Sort <select id="sort" aria-label="Sort by"><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="rating">Highest owner rating</option><option value="year_desc">Year: newest first</option></select></label>
     </div>
   </section>
   <div class="filters-backdrop" id="filtersBackdrop" hidden></div>
@@ -319,7 +319,7 @@ body .rentamout-menu-panel,body .account-menu{top:64px!important;right:10px!impo
       <button type="button" class="filters-done-button" id="doneFilters">Show cars</button>
     </div>
   </section>
-  <div class="browse-results-line"><strong id="status" aria-live="polite">Loading available cars…</strong><span id="sortSummary">Sorted by: <b>Recommended</b></span></div>
+  <div class="browse-results-line"><strong id="status" aria-live="polite">Loading available cars…</strong><span id="sortSummary">Sorted by: <b>Price: low to high</b></span></div>
   <div id="cars" class="grid"></div>
 </main>
 
@@ -397,8 +397,8 @@ function updateFilterSummary(){
  if(document.getElementById("seats").value)labels.push("Seats");
  if(yearSet)labels.push("Year");
  document.getElementById("activeFilterSummary").textContent=labels.length?labels.join(" · "):"No filters selected";
- const sortLabels={newest:"Recommended",price_asc:"Price: low to high",price_desc:"Price: high to low",rating:"Highest owner rating",year_desc:"Year: newest first"};
- document.querySelector("#sortSummary b").textContent=sortLabels[document.getElementById("sort").value]||"Recommended";
+ const sortLabels={price_asc:"Price: low to high",price_desc:"Price: high to low",rating:"Highest owner rating",year_desc:"Year: newest first"};
+ document.querySelector("#sortSummary b").textContent=sortLabels[document.getElementById("sort").value]||"Price: low to high";
 }
 function render(){
  const q=document.getElementById("q").value.trim().toLowerCase();
@@ -529,7 +529,7 @@ document.getElementById("clearFilters").addEventListener("click",()=>{
  document.getElementById("fuel").value="";
  document.getElementById("yearMin").value="";
  document.getElementById("yearMax").value="";
- document.getElementById("sort").value="newest";
+ document.getElementById("sort").value="price_asc";
  document.querySelectorAll(".filter-popover.is-open").forEach(item=>item.classList.remove("is-open"));
  document.querySelectorAll("[data-filter-toggle]").forEach(item=>item.setAttribute("aria-expanded","false"));
  render();
