@@ -874,7 +874,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     if(realCount){
      return '<p class="rentamout-review-line">'+year+' <span class="rentamout-review-dot">·</span> <strong>'+Number(detail.average_rating||0).toFixed(1)+'</strong> <span class="rentamout-review-star" aria-label="star">★</span> <span class="rentamout-review-count">('+realCount+')</span></p>';
     }
-    return '<p class="rentamout-review-line">'+year+' <span class="rentamout-review-dot">·</span> <span class="rentamout-new-listing">New listing</span></p>';
+    return '<p class="rentamout-review-line">'+year+'</p>';
    };
    const homeListed=document.getElementById("homeListedCars");
    if(homeListed){

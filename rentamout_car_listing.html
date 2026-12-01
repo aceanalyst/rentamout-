@@ -453,8 +453,8 @@ function render(){
   const img=photo?`style="background-image:url('${esc(photo).replace(/'/g,"%27")}')"`:"";
   const detail=publicVehicleDetails.get(v.id)||{};
   const reviewCount=Number(detail.review_count||0);
-  const rating=reviewCount?`★ ${Number(detail.average_rating||0).toFixed(1)} (${reviewCount} ${reviewCount===1?"review":"reviews"})`:"New listing";
-  const year=v.year?esc(v.year)+" · ":"";
+  const rating=reviewCount?`★ ${Number(detail.average_rating||0).toFixed(1)} (${reviewCount} ${reviewCount===1?"review":"reviews"})`:"";
+  const year=v.year?esc(v.year):"";
   const chauffeur=v.rental_mode==="chauffeur"?" · Chauffeur included":"";
   const verified=v.verified?'<span class="verified-check" aria-label="Verified listing">✓</span>':"";
   const detailsUrl="/rentamout_detailed_rental.html?vehicle="+encodeURIComponent(v.id);
@@ -462,7 +462,7 @@ function render(){
    <div class="photo-link"><div class="photo" ${img}>${photo?"":"Vehicle photo coming soon"}</div></div>
    <div class="content">
     <h2>${esc(name)}${verified}</h2>
-    <p class="vehicle-meta">${year}${rating}</p>
+    <p class="vehicle-meta">${[year,rating].filter(Boolean).join(" · ")}</p>
     <p class="vehicle-submeta">${esc(v.location||"Location not specified")} · ${esc(v.transmission||"Transmission not specified")} · ${esc(v.seats||"—")} seats${chauffeur}</p>
     <div class="bottom"><div class="price">${priceHtml(v)}</div></div>
    </div></article>`;
