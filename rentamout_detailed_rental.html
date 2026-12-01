@@ -1006,12 +1006,7 @@ function renderReviews(reviews) {
     : "No reviews yet";
 
   list.replaceChildren();
-  if (!items.length) {
-    const empty = document.createElement("p");
-    empty.className = "muted";
-    empty.textContent = "No reviews yet";
-    list.appendChild(empty);
-  } else {
+  if (items.length) {
     items.forEach((review) => {
       const item = document.createElement("article");
       item.className = "review-item";
