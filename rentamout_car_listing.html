@@ -245,7 +245,8 @@ body .rentamout-menu-panel,body .account-menu{top:64px!important;right:10px!impo
 .browse-sort-inline{display:inline-flex;align-items:center;gap:7px;margin-left:auto;color:#697a76;font-size:13px;font-weight:700}
 .browse-sort-inline select{width:auto;padding:9px 11px;border:1px solid #d8e2d7;border-radius:999px;background:#fff;color:#183b38;font-size:13px;font-weight:700}
 .filters-backdrop{position:fixed;inset:0;z-index:10010;background:rgba(10,20,16,.5)}
-.filters-sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:10020;width:min(680px,100vw);max-height:88dvh;overflow-y:auto;background:#fff;border-radius:20px 20px 0 0;padding:18px 18px 14px;box-shadow:0 -12px 40px rgba(24,59,56,.25)}
+.filters-sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:10020;width:min(680px,100vw);max-height:88dvh;overflow-y:auto;background:#fff;border-radius:20px 20px 0 0;padding:18px 18px 14px;box-shadow:0 -12px 40px rgba(24,59,56,.25);box-sizing:border-box}
+.filters-sheet *,.filters-sheet{box-sizing:border-box}
 @media(min-width:761px){.filters-sheet{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:18px}}
 .filters-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
 .filters-sheet-head strong{font-size:17px;color:#183b38}
@@ -297,11 +298,11 @@ body .rentamout-menu-panel,body .account-menu{top:64px!important;right:10px!impo
   </section>
   <div class="filters-backdrop" id="filtersBackdrop" hidden></div>
   <section class="filters-sheet" id="filtersSheet" role="dialog" aria-modal="true" aria-label="All filters" hidden>
-    <div class="filters-sheet-head"><strong>Filters</strong><button type="button" class="filters-sheet-close" id="closeFilters" aria-label="Close filters">\u00d7</button></div>
+    <div class="filters-sheet-head"><strong>Filters</strong><button type="button" class="filters-sheet-close" id="closeFilters" aria-label="Close filters">×</button></div>
     <p class="popover-hint" id="activeFilterSummary">No filters selected</p>
     <div class="filters-sheet-grid">
-      <label class="filter-field">Minimum price (\u20a6)<input id="minPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label>
-      <label class="filter-field">Maximum price (\u20a6)<input id="maxPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label>
+      <label class="filter-field">Minimum price (₦)<input id="minPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label>
+      <label class="filter-field">Maximum price (₦)<input id="maxPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label>
       <label class="filter-field">Rental plan<select id="planType" aria-label="Rental plan"><option value="">Any plan</option><option value="10_hours">10 Hours</option><option value="12_hours">12 Hours</option><option value="24_hours">Daily (24 Hours)</option><option value="airport_transfer">Airport pickup</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="interstate">Interstate</option></select></label>
       <label class="filter-field">Make<select id="make" aria-label="Make"><option value="">All makes</option></select></label>
       <label class="filter-field">Vehicle type<select id="vehicleType" aria-label="Vehicle type"><option value="">All vehicle types</option><option value="car">Car</option><option value="convertible">Convertible</option><option value="electric">Electric</option><option value="luxury">Luxury</option><option value="minivan">Minivan</option><option value="box_truck">Box truck</option><option value="sports_car">Sports car</option><option value="suv">SUV</option><option value="truck">Truck</option><option value="van">Van</option><option value="cargo_van">Cargo van</option><option value="bus">Bus</option></select></label>
