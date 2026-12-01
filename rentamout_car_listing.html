@@ -238,6 +238,26 @@ body .rentamout-menu-panel,body .account-menu{top:64px!important;right:10px!impo
 .filter-popover select,.filter-popover input{width:100%;padding:11px;border:1px solid #dce3d8;border-radius:9px;background:#fff;color:#183b38;font-size:14px}
 .filter-field{display:grid;gap:5px;color:#697a76;font-size:12px;font-weight:700}
 .clear-filter-button{border:0;border-radius:9px;background:#edf5e8;color:#176b5b;padding:10px 12px;font-size:13px;font-weight:800;text-align:left;cursor:pointer}
+.browse-filter-bar{display:flex;align-items:center;gap:10px}
+.filters-open-button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 18px;border:1px solid #d8e2d7;border-radius:999px;background:#fff;color:#183b38;font-size:14px;font-weight:800;cursor:pointer}
+.filters-open-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.filters-open-button:hover{border-color:var(--green);background:#f0f7ec}
+.browse-sort-inline{display:inline-flex;align-items:center;gap:7px;margin-left:auto;color:#697a76;font-size:13px;font-weight:700}
+.browse-sort-inline select{width:auto;padding:9px 11px;border:1px solid #d8e2d7;border-radius:999px;background:#fff;color:#183b38;font-size:13px;font-weight:700}
+.filters-backdrop{position:fixed;inset:0;z-index:10010;background:rgba(10,20,16,.5)}
+.filters-sheet{position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:10020;width:min(680px,100vw);max-height:88dvh;overflow-y:auto;background:#fff;border-radius:20px 20px 0 0;padding:18px 18px 14px;box-shadow:0 -12px 40px rgba(24,59,56,.25)}
+@media(min-width:761px){.filters-sheet{bottom:auto;top:50%;transform:translate(-50%,-50%);border-radius:18px}}
+.filters-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.filters-sheet-head strong{font-size:17px;color:#183b38}
+.filters-sheet-close{width:38px;height:38px;border:0;border-radius:50%;background:#eef3ec;color:#183b38;font-size:24px;line-height:1;cursor:pointer}
+.filters-sheet .popover-hint{margin:0 0 12px;color:#697a76;font-size:13px}
+.filters-sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:560px){.filters-sheet-grid{grid-template-columns:1fr}}
+.filters-sheet-grid .filter-field{display:grid;gap:5px;color:#697a76;font-size:12px;font-weight:700}
+.filters-sheet-grid select,.filters-sheet-grid input{width:100%;padding:11px;border:1px solid #dce3d8;border-radius:9px;background:#fff;color:#183b38;font-size:14px}
+.filters-sheet-foot{display:flex;gap:10px;margin-top:16px;position:sticky;bottom:0;background:#fff;padding-top:10px}
+.filters-sheet-foot .clear-filter-button{flex:0 0 auto;text-align:center;padding:12px 14px}
+.filters-done-button{flex:1;border:0;border-radius:9px;background:var(--green);color:#fff;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
 .browse-results-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 0 13px;flex-wrap:wrap}
 .browse-results-line strong{font-size:18px;font-weight:850;color:#183b38}
 .browse-results-line span{font-size:12px;color:#697a76}
@@ -270,43 +290,32 @@ body .rentamout-menu-panel,body .account-menu{top:64px!important;right:10px!impo
     <button class="browse-search-button" id="searchBtn" type="button" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
   </section>
   <section class="browse-filter-sticky" aria-label="Vehicle filters">
-    <div class="browse-filter-row">
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="allFiltersPanel" id="allFiltersChip">Filters <span class="filter-count" id="activeFilterCount">0</span></button>
-        <div class="filter-popover" id="allFiltersPanel"><div class="popover-title">Your filters</div><p class="popover-hint" id="activeFilterSummary">No filters selected</p><button type="button" class="clear-filter-button" id="clearFilters">Clear all filters</button></div>
-      </div>
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="pricePanel">Price range</button>
-        <div class="filter-popover" id="pricePanel"><div class="popover-title">Price range (₦)</div><p class="popover-hint">Applies to the rental plan you pick below, or to each car's main price.</p><label class="filter-field">Minimum price<input id="minPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label><label class="filter-field">Maximum price<input id="maxPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label></div>
-      </div>
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="planPanel">Rental plan</button>
-        <div class="filter-popover" id="planPanel"><div class="popover-title">Rental plan</div><select id="planType" aria-label="Rental plan"><option value="">Any plan</option><option value="10_hours">10 Hours</option><option value="12_hours">12 Hours</option><option value="24_hours">Daily (24 Hours)</option><option value="airport_transfer">Airport pickup</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="interstate">Interstate</option></select></div>
-      </div>
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="makePanel">Make</button>
-        <div class="filter-popover" id="makePanel"><div class="popover-title">Make</div><select id="make" aria-label="Make"><option value="">All makes</option></select></div>
-      </div>
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="typePanel">Vehicle type</button>
-        <div class="filter-popover" id="typePanel"><div class="popover-title">Vehicle type</div><select id="vehicleType" aria-label="Vehicle type"><option value="">All vehicle types</option><option value="car">Car</option><option value="convertible">Convertible</option><option value="electric">Electric</option><option value="luxury">Luxury</option><option value="minivan">Minivan</option><option value="box_truck">Box truck</option><option value="sports_car">Sports car</option><option value="suv">SUV</option><option value="truck">Truck</option><option value="van">Van</option><option value="cargo_van">Cargo van</option><option value="bus">Bus</option></select></div>
-      </div>
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="locationPanel">Location</button>
-        <div class="filter-popover" id="locationPanel"><div class="popover-title">Location</div><select id="city" aria-label="Location"><option value="">All locations</option><option>Enugu</option><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option></select></div>
-      </div>
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="transPanel">Transmission</button>
-        <div class="filter-popover" id="transPanel"><div class="popover-title">Transmission</div><select id="trans" aria-label="Transmission"><option value="">All transmissions</option><option>Automatic</option><option>Manual</option></select></div>
-      </div>
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="seatsPanel">Seats</button>
-        <div class="filter-popover" id="seatsPanel"><div class="popover-title">Minimum seats</div><select id="seats" aria-label="Minimum seats"><option value="">Any number</option><option value="2">2+ seats</option><option value="4">4+ seats</option><option value="5">5+ seats</option><option value="7">7+ seats</option><option value="8">8+ seats</option></select></div>
-      </div>
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="driverPanel">Driver</button>
-        <div class="filter-popover" id="driverPanel"><div class="popover-title">Driver</div><select id="driverMode" aria-label="Driver"><option value="">Any</option><option value="chauffeur">Chauffeur included</option><option value="self_drive">Self-drive</option></select></div>
-      </div>
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="fuelPanel">Fuel</button>
-        <div class="filter-popover" id="fuelPanel"><div class="popover-title">Fuel</div><select id="fuel" aria-label="Fuel"><option value="">Any</option><option value="included">Fuel included</option><option value="none">Renter provides fuel</option></select></div>
-      </div>
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="yearPanel">Year</button>
-        <div class="filter-popover" id="yearPanel"><div class="popover-title">Year</div><label class="filter-field">From<select id="yearMin" aria-label="Year from"><option value="">Any</option></select></label><label class="filter-field">To<select id="yearMax" aria-label="Year to"><option value="">Any</option></select></label></div>
-      </div>
-      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="sortPanel">Sort by</button>
-        <div class="filter-popover" id="sortPanel"><div class="popover-title">Sort vehicles</div><select id="sort" aria-label="Sort by"><option value="newest">Recommended (newest)</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="rating">Highest owner rating</option><option value="year_desc">Year: newest first</option></select></div>
-      </div>
+    <div class="browse-filter-bar">
+      <button class="filters-open-button" type="button" id="openFilters" aria-haspopup="dialog" aria-controls="filtersSheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6.2 7.2V19l-3.6-2v-4.8L4 5z"/></svg> Filters <span class="filter-count" id="activeFilterCount">0</span></button>
+      <label class="browse-sort-inline">Sort <select id="sort" aria-label="Sort by"><option value="newest">Recommended (newest)</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="rating">Highest owner rating</option><option value="year_desc">Year: newest first</option></select></label>
+    </div>
+  </section>
+  <div class="filters-backdrop" id="filtersBackdrop" hidden></div>
+  <section class="filters-sheet" id="filtersSheet" role="dialog" aria-modal="true" aria-label="All filters" hidden>
+    <div class="filters-sheet-head"><strong>Filters</strong><button type="button" class="filters-sheet-close" id="closeFilters" aria-label="Close filters">\u00d7</button></div>
+    <p class="popover-hint" id="activeFilterSummary">No filters selected</p>
+    <div class="filters-sheet-grid">
+      <label class="filter-field">Minimum price (\u20a6)<input id="minPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label>
+      <label class="filter-field">Maximum price (\u20a6)<input id="maxPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label>
+      <label class="filter-field">Rental plan<select id="planType" aria-label="Rental plan"><option value="">Any plan</option><option value="10_hours">10 Hours</option><option value="12_hours">12 Hours</option><option value="24_hours">Daily (24 Hours)</option><option value="airport_transfer">Airport pickup</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="interstate">Interstate</option></select></label>
+      <label class="filter-field">Make<select id="make" aria-label="Make"><option value="">All makes</option></select></label>
+      <label class="filter-field">Vehicle type<select id="vehicleType" aria-label="Vehicle type"><option value="">All vehicle types</option><option value="car">Car</option><option value="convertible">Convertible</option><option value="electric">Electric</option><option value="luxury">Luxury</option><option value="minivan">Minivan</option><option value="box_truck">Box truck</option><option value="sports_car">Sports car</option><option value="suv">SUV</option><option value="truck">Truck</option><option value="van">Van</option><option value="cargo_van">Cargo van</option><option value="bus">Bus</option></select></label>
+      <label class="filter-field">Location<select id="city" aria-label="Location"><option value="">All locations</option><option>Enugu</option><option>Lagos</option><option>Abuja</option><option>Port Harcourt</option></select></label>
+      <label class="filter-field">Driver<select id="driverMode" aria-label="Driver"><option value="">Any</option><option value="chauffeur">Chauffeur included</option><option value="self_drive">Self-drive</option></select></label>
+      <label class="filter-field">Fuel<select id="fuel" aria-label="Fuel"><option value="">Any</option><option value="included">Fuel included</option><option value="none">Renter provides fuel</option></select></label>
+      <label class="filter-field">Transmission<select id="trans" aria-label="Transmission"><option value="">All transmissions</option><option>Automatic</option><option>Manual</option></select></label>
+      <label class="filter-field">Minimum seats<select id="seats" aria-label="Minimum seats"><option value="">Any number</option><option value="2">2+ seats</option><option value="4">4+ seats</option><option value="5">5+ seats</option><option value="7">7+ seats</option><option value="8">8+ seats</option></select></label>
+      <label class="filter-field">Year from<select id="yearMin" aria-label="Year from"><option value="">Any</option></select></label>
+      <label class="filter-field">Year to<select id="yearMax" aria-label="Year to"><option value="">Any</option></select></label>
+    </div>
+    <div class="filters-sheet-foot">
+      <button type="button" class="clear-filter-button" id="clearFilters">Clear all filters</button>
+      <button type="button" class="filters-done-button" id="doneFilters">Show cars</button>
     </div>
   </section>
   <div class="browse-results-line"><strong id="status" aria-live="polite">Loading available cars…</strong><span id="sortSummary">Sorted by: <b>Recommended</b></span></div>
@@ -435,6 +444,8 @@ function render(){
  const status=document.getElementById("status");
  const filtersActive=Boolean(q||city||trans||vehicleType||planType||makeFilter||modelFilter||driverMode||fuel||yearMin||yearMax||minSeats||minPrice!==""||maxPrice!=="");
  status.textContent=!filtersActive?"":(list.length?`${list.length} vehicle${list.length===1?"":"s"} found`:"No vehicles match your search.");
+ const doneButton=document.getElementById("doneFilters");
+ if(doneButton)doneButton.textContent=list.length?`Show ${list.length} car${list.length===1?"":"s"}`:"Show cars";
  el.innerHTML=list.map(v=>{
   const name=`${v.make||""} ${v.model||""}`.trim();
   const photo=(v.vehicle_photos||[]).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0))[0]?.photo_url;
@@ -490,31 +501,18 @@ document.getElementById("q").addEventListener("input",render);
  control.addEventListener("input",render);
  control.addEventListener("change",render);
 });
-document.querySelectorAll("[data-filter-toggle]").forEach(button=>{
- button.addEventListener("click",event=>{
-  event.stopPropagation();
-  const panel=document.getElementById(button.dataset.filterToggle);
-  const opening=!panel.classList.contains("is-open");
-  document.querySelectorAll(".filter-popover.is-open").forEach(item=>item.classList.remove("is-open"));
-  document.querySelectorAll("[data-filter-toggle]").forEach(item=>item.setAttribute("aria-expanded","false"));
-  if(opening){
-   const rect=button.getBoundingClientRect();
-   const panelWidth=Math.min(270,window.innerWidth-36);
-   const left=Math.max(18,Math.min(rect.left,window.innerWidth-panelWidth-18));
-   const top=Math.min(rect.bottom+7,Math.max(12,window.innerHeight-Math.min(420,window.innerHeight*0.6)-12));
-   panel.style.left=left+"px";
-   panel.style.top=top+"px";
-   panel.classList.add("is-open");
-   button.setAttribute("aria-expanded","true");
-  }
- });
-});
-document.addEventListener("click",event=>{
- if(!event.target.closest(".filter-wrap")){
-  document.querySelectorAll(".filter-popover.is-open").forEach(item=>item.classList.remove("is-open"));
-  document.querySelectorAll("[data-filter-toggle]").forEach(item=>item.setAttribute("aria-expanded","false"));
- }
-});
+const filtersSheet=document.getElementById("filtersSheet");
+const filtersBackdrop=document.getElementById("filtersBackdrop");
+function setFiltersSheet(open){
+ filtersSheet.hidden=!open;
+ filtersBackdrop.hidden=!open;
+ document.body.style.overflow=open?"hidden":"";
+}
+document.getElementById("openFilters").addEventListener("click",()=>setFiltersSheet(true));
+document.getElementById("closeFilters").addEventListener("click",()=>setFiltersSheet(false));
+document.getElementById("doneFilters").addEventListener("click",()=>setFiltersSheet(false));
+filtersBackdrop.addEventListener("click",()=>setFiltersSheet(false));
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!filtersSheet.hidden)setFiltersSheet(false);});
 document.getElementById("clearFilters").addEventListener("click",()=>{
  document.getElementById("q").value="";
  document.getElementById("city").value="";
