@@ -433,7 +433,8 @@ function render(){
  });
  const el=document.getElementById("cars");
  const status=document.getElementById("status");
- status.textContent=list.length?`${list.length} vehicle${list.length===1?"":"s"} found`:"No vehicles match your search.";
+ const filtersActive=Boolean(q||city||trans||vehicleType||planType||makeFilter||modelFilter||driverMode||fuel||yearMin||yearMax||minSeats||minPrice!==""||maxPrice!=="");
+ status.textContent=!filtersActive?"":(list.length?`${list.length} vehicle${list.length===1?"":"s"} found`:"No vehicles match your search.");
  el.innerHTML=list.map(v=>{
   const name=`${v.make||""} ${v.model||""}`.trim();
   const photo=(v.vehicle_photos||[]).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0))[0]?.photo_url;
