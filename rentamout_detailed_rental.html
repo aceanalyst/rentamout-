@@ -173,7 +173,7 @@ input[type=text].date-picker{padding:14px;border:1px solid #d9e1d6;border-radius
 .summary-row{padding:11px 0;border-bottom:1px solid #edf0ea;font-size:14px}
 .summary-row:last-child{font-size:16px;font-weight:800}
 .trip-note,.side-deposit{font-size:12px;color:#778178;line-height:1.5;margin:14px 0 0}
-.detail-copy{color:#526057;line-height:1.7;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.detail-copy{color:#526057;line-height:1.7;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 .host-card{display:flex;align-items:center;gap:13px;margin:0}
 .host-avatar{width:52px;height:52px;flex:0 0 52px;border-radius:50%;object-fit:cover}
 .host-name{margin:0;font-weight:750}
@@ -393,7 +393,6 @@ body .rentamout-menu-panel,body .account-menu{top:64px!important;right:10px!impo
   <section id="vehicle" hidden>
     <div class="hero-photo-wrap">
       <div id="photoGallery" class="gallery" aria-label="Vehicle photos"></div>
-      <button type="button" id="viewAllPhotos" class="view-photos-button">View all photos</button>
       <button type="button" id="favoriteButton" class="favorite-button" aria-label="Save this car" aria-pressed="false">♡</button>
       <span id="photoCount" class="photo-count" hidden></span>
     </div>
@@ -1230,7 +1229,6 @@ async function load() {
       const count=photoGallery.querySelectorAll("img").length;
       const photoCount=document.getElementById("photoCount");
       photoCount.hidden=count<2;photoCount.textContent="1 / "+count;
-      const viewAll=document.getElementById("viewAllPhotos");viewAll.hidden=count===0;viewAll.textContent="View all "+count+" photos";
     }
 
     hideError();
@@ -1347,7 +1345,6 @@ favoriteButton.addEventListener("click",()=>{
   favoriteButton.textContent=saved?"♥":"♡";
   favoriteButton.setAttribute("aria-label",saved?"Remove saved car":"Save this car");
 });
-document.getElementById("viewAllPhotos").addEventListener("click",()=>openPhotoViewer(0));
 document.getElementById("photoGallery").addEventListener("scroll",()=>{
   const images=[...photoGallery.querySelectorAll("img")];
   if(!images.length)return;
