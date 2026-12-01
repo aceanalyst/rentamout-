@@ -275,7 +275,13 @@ body .rentamout-menu-panel,body .account-menu{top:64px!important;right:10px!impo
         <div class="filter-popover" id="allFiltersPanel"><div class="popover-title">Your filters</div><p class="popover-hint" id="activeFilterSummary">No filters selected</p><button type="button" class="clear-filter-button" id="clearFilters">Clear all filters</button></div>
       </div>
       <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="pricePanel">Price range</button>
-        <div class="filter-popover" id="pricePanel"><div class="popover-title">Price range (₦ per day)</div><label class="filter-field">Minimum price<input id="minPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label><label class="filter-field">Maximum price<input id="maxPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label></div>
+        <div class="filter-popover" id="pricePanel"><div class="popover-title">Price range (₦)</div><p class="popover-hint">Applies to the rental plan you pick below, or to each car's main price.</p><label class="filter-field">Minimum price<input id="minPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label><label class="filter-field">Maximum price<input id="maxPrice" type="number" min="0" inputmode="numeric" placeholder="Any"></label></div>
+      </div>
+      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="planPanel">Rental plan</button>
+        <div class="filter-popover" id="planPanel"><div class="popover-title">Rental plan</div><select id="planType" aria-label="Rental plan"><option value="">Any plan</option><option value="10_hours">10 Hours</option><option value="12_hours">12 Hours</option><option value="24_hours">Daily (24 Hours)</option><option value="airport_transfer">Airport pickup</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="interstate">Interstate</option></select></div>
+      </div>
+      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="makePanel">Make</button>
+        <div class="filter-popover" id="makePanel"><div class="popover-title">Make</div><select id="make" aria-label="Make"><option value="">All makes</option></select></div>
       </div>
       <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="typePanel">Vehicle type</button>
         <div class="filter-popover" id="typePanel"><div class="popover-title">Vehicle type</div><select id="vehicleType" aria-label="Vehicle type"><option value="">All vehicle types</option><option value="car">Car</option><option value="convertible">Convertible</option><option value="electric">Electric</option><option value="luxury">Luxury</option><option value="minivan">Minivan</option><option value="box_truck">Box truck</option><option value="sports_car">Sports car</option><option value="suv">SUV</option><option value="truck">Truck</option><option value="van">Van</option><option value="cargo_van">Cargo van</option><option value="bus">Bus</option></select></div>
@@ -289,8 +295,17 @@ body .rentamout-menu-panel,body .account-menu{top:64px!important;right:10px!impo
       <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="seatsPanel">Seats</button>
         <div class="filter-popover" id="seatsPanel"><div class="popover-title">Minimum seats</div><select id="seats" aria-label="Minimum seats"><option value="">Any number</option><option value="2">2+ seats</option><option value="4">4+ seats</option><option value="5">5+ seats</option><option value="7">7+ seats</option><option value="8">8+ seats</option></select></div>
       </div>
+      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="driverPanel">Driver</button>
+        <div class="filter-popover" id="driverPanel"><div class="popover-title">Driver</div><select id="driverMode" aria-label="Driver"><option value="">Any</option><option value="chauffeur">Chauffeur included</option><option value="self_drive">Self-drive</option></select></div>
+      </div>
+      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="fuelPanel">Fuel</button>
+        <div class="filter-popover" id="fuelPanel"><div class="popover-title">Fuel</div><select id="fuel" aria-label="Fuel"><option value="">Any</option><option value="included">Fuel included</option><option value="none">Renter provides fuel</option></select></div>
+      </div>
+      <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="yearPanel">Year</button>
+        <div class="filter-popover" id="yearPanel"><div class="popover-title">Year</div><label class="filter-field">From<select id="yearMin" aria-label="Year from"><option value="">Any</option></select></label><label class="filter-field">To<select id="yearMax" aria-label="Year to"><option value="">Any</option></select></label></div>
+      </div>
       <div class="filter-wrap"><button class="filter-chip" type="button" data-filter-toggle="sortPanel">Sort by</button>
-        <div class="filter-popover" id="sortPanel"><div class="popover-title">Sort vehicles</div><select id="sort" aria-label="Sort by"><option value="newest">Recommended (newest)</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="rating">Highest owner rating</option></select></div>
+        <div class="filter-popover" id="sortPanel"><div class="popover-title">Sort vehicles</div><select id="sort" aria-label="Sort by"><option value="newest">Recommended (newest)</option><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="rating">Highest owner rating</option><option value="year_desc">Year: newest first</option></select></div>
       </div>
     </div>
   </section>
@@ -319,26 +334,60 @@ if(initialCity && !Array.from(document.getElementById("city").options).some(opti
  const option=document.createElement("option");option.value=initialCity;option.textContent=initialCity;document.getElementById("city").appendChild(option);
 }
 document.getElementById("city").value=initialCity;
+document.getElementById("make").value = pageParams.get("make") || "";
 
 function esc(s){return String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function planPrice(v,planType){const plan=enabledPlans(v).find(p=>p.plan_type===planType);return plan?Number(plan.price):null;}
+function priceBasis(v,planType){if(planType){const price=planPrice(v,planType);if(price!==null)return price;}return effectivePrice(v);}
+function buildFilterOptions(){
+ const fill=(id,values,allLabel,keep)=>{
+  const select=document.getElementById(id);
+  const current=keep!==undefined?keep:select.value;
+  select.innerHTML="";
+  const all=document.createElement("option");all.value="";all.textContent=allLabel;select.appendChild(all);
+  values.forEach(value=>{const option=document.createElement("option");option.value=value;option.textContent=value;select.appendChild(option);});
+  if(current && !values.some(value=>String(value).toLowerCase()===String(current).toLowerCase())){
+   const option=document.createElement("option");option.value=current;option.textContent=current;select.appendChild(option);
+  }
+  select.value=current||"";
+ };
+ const makes=[...new Set(vehicles.map(v=>(v.make||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ fill("make",makes,"All makes",document.getElementById("make").value||(pageParams.get("make")||""));
+ const locations=[...new Set(vehicles.map(v=>(v.location||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+ fill("city",locations,"All locations",document.getElementById("city").value);
+ const years=[...new Set(vehicles.map(v=>Number(v.year)).filter(year=>year>0))].sort((a,b)=>a-b);
+ fill("yearMin",years,"Any");
+ fill("yearMax",[...years].reverse(),"Any");
+}
 function updateFilterSummary(){
+ const priceSet=document.getElementById("minPrice").value||document.getElementById("maxPrice").value;
+ const yearSet=document.getElementById("yearMin").value||document.getElementById("yearMax").value;
  const count=[
   document.getElementById("city").value,
   document.getElementById("trans").value,
   document.getElementById("vehicleType").value,
-  document.getElementById("minPrice").value,
-  document.getElementById("maxPrice").value,
-  document.getElementById("seats").value
+  priceSet?"price":"",
+  document.getElementById("seats").value,
+  document.getElementById("planType").value,
+  document.getElementById("make").value,
+  document.getElementById("driverMode").value,
+  document.getElementById("fuel").value,
+  yearSet?"year":""
  ].filter(Boolean).length;
  document.getElementById("activeFilterCount").textContent=String(count);
  const labels=[];
- if(document.getElementById("minPrice").value||document.getElementById("maxPrice").value)labels.push("Price range");
+ if(priceSet)labels.push("Price range");
+ if(document.getElementById("planType").value)labels.push("Rental plan");
+ if(document.getElementById("make").value)labels.push("Make");
  if(document.getElementById("vehicleType").value)labels.push("Vehicle type");
  if(document.getElementById("city").value)labels.push("Location");
+ if(document.getElementById("driverMode").value)labels.push("Driver");
+ if(document.getElementById("fuel").value)labels.push("Fuel");
  if(document.getElementById("trans").value)labels.push("Transmission");
  if(document.getElementById("seats").value)labels.push("Seats");
+ if(yearSet)labels.push("Year");
  document.getElementById("activeFilterSummary").textContent=labels.length?labels.join(" · "):"No filters selected";
- const sortLabels={newest:"Recommended",price_asc:"Price: low to high",price_desc:"Price: high to low",rating:"Highest owner rating"};
+ const sortLabels={newest:"Recommended",price_asc:"Price: low to high",price_desc:"Price: high to low",rating:"Highest owner rating",year_desc:"Year: newest first"};
  document.querySelector("#sortSummary b").textContent=sortLabels[document.getElementById("sort").value]||"Recommended";
 }
 function render(){
@@ -350,23 +399,35 @@ function render(){
  const minSeats=Number(document.getElementById("seats").value||0);
  const sort=document.getElementById("sort").value;
  const vehicleType=document.getElementById("vehicleType").value;
- const makeFilter=(pageParams.get("make")||"").toLowerCase();
+ const planType=document.getElementById("planType").value;
+ const makeSelect=(document.getElementById("make").value||"").toLowerCase();
+ const driverMode=document.getElementById("driverMode").value;
+ const fuel=document.getElementById("fuel").value;
+ const yearMin=Number(document.getElementById("yearMin").value||0);
+ const yearMax=Number(document.getElementById("yearMax").value||0);
+ const makeFilter=makeSelect||(pageParams.get("make")||"").toLowerCase();
  const modelFilter=(pageParams.get("model")||"").toLowerCase();
  const list=vehicles.filter(v=>{
-  const price=effectivePrice(v);
+  const price=priceBasis(v,planType);
   return (`${v.make} ${v.model} ${v.location}`).toLowerCase().includes(q) &&
    (!vehicleType || v.vehicle_type===vehicleType) &&
+   (!planType || planPrice(v,planType)!==null) &&
    (!makeFilter || (v.make||"").toLowerCase()===makeFilter) &&
    (!modelFilter || (v.model||"").toLowerCase()===modelFilter) &&
    (!city || (v.location||"").toLowerCase().includes(city)) &&
    (!trans || (v.transmission||"").toLowerCase()===trans) &&
+   (!driverMode || (v.rental_mode||"")===driverMode) &&
+   (!fuel || (fuel==="included" ? v.fuel_provided===true : !v.fuel_provided)) &&
+   (!yearMin || Number(v.year||0)>=yearMin) &&
+   (!yearMax || Number(v.year||0)<=yearMax) &&
    (minPrice==="" || price>=Number(minPrice)) &&
    (maxPrice==="" || price<=Number(maxPrice)) &&
    (!minSeats || Number(v.seats||0)>=minSeats);
  });
  list.sort((a,b)=>{
-  if(sort==="price_asc") return effectivePrice(a)-effectivePrice(b);
-  if(sort==="price_desc") return effectivePrice(b)-effectivePrice(a);
+  if(sort==="price_asc") return priceBasis(a,planType)-priceBasis(b,planType);
+  if(sort==="price_desc") return priceBasis(b,planType)-priceBasis(a,planType);
+  if(sort==="year_desc") return Number(b.year||0)-Number(a.year||0);
   if(sort==="rating") return Number(publicVehicleDetails.get(b.id)?.average_rating||0)-Number(publicVehicleDetails.get(a.id)?.average_rating||0);
   return new Date(b.created_at||0)-new Date(a.created_at||0);
  });
@@ -404,10 +465,11 @@ async function loadCars(){
  const status=document.getElementById("status");
  try{
   const {data,error}=await db.from("vehicles")
-   .select("id,owner_id,make,model,year,location,vehicle_type,transmission,seats,daily_price,rental_mode,created_at,vehicle_photos(photo_url,sort_order),vehicle_rental_plans(plan_type,price,enabled)")
+   .select("id,owner_id,make,model,year,location,vehicle_type,transmission,seats,daily_price,rental_mode,fuel_provided,fuel_liters,created_at,vehicle_photos(photo_url,sort_order),vehicle_rental_plans(plan_type,price,enabled)")
    .eq("status","published").eq("verified",true).order("created_at",{ascending:false});
   if(error) throw error;
   vehicles=data||[];
+  buildFilterOptions();
   publicVehicleDetails=new Map();
   if(vehicles.length){
    const {data:ownerDetails,error:ownerError}=await db.rpc("get_vehicle_public_details",{p_vehicle_ids:vehicles.map(v=>v.id)});
@@ -422,7 +484,7 @@ async function loadCars(){
 }
 document.getElementById("searchBtn").addEventListener("click",render);
 document.getElementById("q").addEventListener("input",render);
-["city","trans","vehicleType","minPrice","maxPrice","seats","sort"].forEach(id=>{
+["city","trans","vehicleType","minPrice","maxPrice","seats","sort","planType","make","driverMode","fuel","yearMin","yearMax"].forEach(id=>{
  const control=document.getElementById(id);
  control.addEventListener("input",render);
  control.addEventListener("change",render);
@@ -461,6 +523,12 @@ document.getElementById("clearFilters").addEventListener("click",()=>{
  document.getElementById("minPrice").value="";
  document.getElementById("maxPrice").value="";
  document.getElementById("seats").value="";
+ document.getElementById("planType").value="";
+ document.getElementById("make").value="";
+ document.getElementById("driverMode").value="";
+ document.getElementById("fuel").value="";
+ document.getElementById("yearMin").value="";
+ document.getElementById("yearMax").value="";
  document.getElementById("sort").value="newest";
  document.querySelectorAll(".filter-popover.is-open").forEach(item=>item.classList.remove("is-open"));
  document.querySelectorAll("[data-filter-toggle]").forEach(item=>item.setAttribute("aria-expanded","false"));
