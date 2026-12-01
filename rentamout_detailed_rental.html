@@ -439,7 +439,6 @@ body .rentamout-menu-panel,body .account-menu{top:64px!important;right:10px!impo
         <section class="content-card detail-section" id="featuresSection" hidden><h2>Features</h2><div id="featuresList" class="detail-copy"></div></section>
         <section class="content-card detail-section"><h2>Description</h2><p id="description" class="detail-copy">No description provided.</p></section>
         <section class="content-card detail-section" id="includedSection" hidden><h2>Included / Not included</h2><div id="includedList" class="detail-copy"></div></section>
-        <section class="content-card detail-section"><h2>Rental type</h2><p id="rentalTypeDetail" class="detail-copy"></p></section>
         <section class="content-card detail-section" id="pickupRulesSection" hidden><h2>Pickup and return rules</h2><div id="pickupRules" class="detail-copy"></div></section>
         <section id="reviewsSection" class="content-card" hidden>
           <h2>Ratings &amp; reviews</h2><p id="reviewSummary" class="review-summary">No reviews yet.</p><div id="reviewsList"></div>
@@ -797,7 +796,6 @@ function renderVehicle(data) {
   document.getElementById("pickupAirportName").textContent = airportForState(data.state) || "Airport pickup is not yet supported in this state.";
   document.getElementById("sideDeposit").textContent = Number(data.security_deposit||0)>0 ? "Refundable security deposit: "+formatMoney(data.security_deposit) : "";
   document.getElementById("rentalMode").textContent = data.rental_mode === "chauffeur" ? "Chauffeur included" : data.rental_mode === "self_drive" ? "Self-drive" : "";
-  document.getElementById("rentalTypeDetail").textContent = data.rental_mode === "chauffeur" ? "Chauffeur included" : data.rental_mode === "self_drive" ? "Self-drive" : "Not specified";
   document.getElementById("transmission").textContent = escapeText(data.transmission);
   document.getElementById("seats").textContent = data.seats == null ? "" : String(data.seats);
   document.getElementById("seatsPill").hidden = data.seats == null;
@@ -824,7 +822,6 @@ function renderVehicle(data) {
   document.getElementById("extraHourPill").hidden = !extraHourValue;
   document.getElementById("extraHourValue").textContent = extraHourValue;
   document.getElementById("description").textContent = escapeText(data.description) || "No description provided.";
-  document.getElementById("rentalTypeDetail").textContent = data.rental_mode === "chauffeur" ? "Chauffeur included" : data.rental_mode === "self_drive" ? "Self-drive" : "";
   const monthlyFuelPolicy = document.getElementById("monthlyFuelPolicy");
   if (monthlyFuelPolicy) monthlyFuelPolicy.hidden = typeof data.monthly_fuel_included !== "boolean";
   const fuelPill = document.getElementById("fuelPill");
