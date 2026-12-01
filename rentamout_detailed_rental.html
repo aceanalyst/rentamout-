@@ -996,10 +996,10 @@ function renderReviews(reviews) {
     : 0;
 
   const proof = document.getElementById("listingSocialProof");
-  proof.hidden = false;
+  proof.hidden = !items.length;
   proof.textContent = items.length
     ? `★ ${average.toFixed(1)} · ${items.length} review${items.length === 1 ? "" : "s"}`
-    : "New listing";
+    : "";
   summary.textContent = items.length
     ? `★ ${average.toFixed(1)} · ${items.length} review${items.length === 1 ? "" : "s"}`
     : "No reviews yet";
