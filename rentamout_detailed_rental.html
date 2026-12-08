@@ -139,15 +139,17 @@ body{background:#f7f8f4;color:#18231d;padding-bottom:95px!important}
 .favorite-button[aria-pressed=true]{color:#d22b55}
 .photo-count{position:absolute;right:16px;bottom:18px;color:#fff;background:#18231dcc;padding:7px 10px;border-radius:9px;font-size:12px}
 .detail-columns{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;align-items:start}
-.title-block{padding:2px 0 20px}
+.title-block{padding:2px 0 20px;border-bottom:1px solid #e8ede5}
 .title-block h1{font-size:clamp(22px,3.2vw,29px);letter-spacing:-.8px;margin:0 0 7px;font-weight:800}
-.location-line{margin:0;color:#68756c;font-size:15px}
+.location-line{margin:0;color:#68756c;font-size:15px;display:flex;align-items:center;gap:6px}
+.location-line::before{content:"";flex:0 0 auto;width:15px;height:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2339734a'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E") center/contain no-repeat}
 .new-listing-label{display:inline-flex;margin-top:12px;padding:6px 10px;background:#edf4e8;color:#42613c;border-radius:30px;font-size:13px;font-weight:700}
 .social-proof{margin-top:12px;font-size:14px;color:#425448}
-.spec-pills{display:flex;flex-wrap:wrap;align-items:center;gap:9px;overflow:visible;min-width:0;max-width:100%;padding:5px 0 16px;box-sizing:border-box}
-.spec-pill{box-sizing:border-box;flex:0 1 auto;min-width:0;max-width:100%;min-height:38px;display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;border:1px solid #e0e7dc;background:#fff;border-radius:30px;padding:8px 13px;font-size:13px;line-height:18px;font-weight:650;color:#304238;white-space:normal;overflow-wrap:anywhere}
+.spec-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0;max-width:100%;padding:14px 0 18px;box-sizing:border-box}
+.spec-pill{box-sizing:border-box;min-width:0;min-height:56px;display:flex;align-items:center;justify-content:flex-start;gap:11px;border:1px solid #e2e9de;background:#fff;border-radius:14px;padding:10px 13px;font-size:13.5px;line-height:18px;font-weight:700;color:#22332a;white-space:normal;overflow-wrap:anywhere;box-shadow:0 1px 3px rgba(24,59,56,.05)}
 .spec-pill[hidden]{display:none!important}
-.spec-pill-icon{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1}
+.spec-pill-icon{flex:0 0 auto;width:35px;height:35px;border-radius:10px;background:#eaf3e3;color:#39734a;display:inline-flex;align-items:center;justify-content:center}
+.spec-pill-icon svg{width:19px;height:19px;display:block}
 .content-card,.booking-box{background:#fff;border:1px solid #e6ebe3;border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 3px 16px rgba(24,59,56,.035)}
 .content-card h2{font-size:20px;margin:0 0 14px;letter-spacing:-.3px}
 .section-heading p{margin:0 0 16px;color:#6b776e;font-size:14px}
@@ -213,6 +215,7 @@ input[type=text].date-picker{padding:14px;border:1px solid #d9e1d6;border-radius
  .similar-car img{height:125px}
  .similar-car div{padding:10px}
  .title-block h1{font-size:21px}
+ .spec-pills{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:380px){.date-grid{grid-template-columns:1fr}.similar-grid{grid-template-columns:1fr 1fr}#reserveButton{min-width:125px;padding:13px 14px}}
 </style>
@@ -405,13 +408,13 @@ body .rentamout-menu-panel,body .account-menu{top:64px!important;right:10px!impo
           <div id="listingSocialProof" class="social-proof" hidden></div>
           <div id="listingNotice" class="notice" hidden></div>
           <div class="spec-pills" id="specPills">
-            <span class="spec-pill" id="seatsPill" hidden><span class="spec-pill-icon" aria-hidden="true">♙</span><span id="seats"></span> seats</span>
-            <span class="spec-pill" id="colorPill" hidden><span class="spec-pill-icon" aria-hidden="true">●</span><span id="colorValue"></span></span>
-            <span class="spec-pill" id="fuelPill" hidden><span class="spec-pill-icon" aria-hidden="true">⛽</span><span id="fuelValue"></span></span>
-            <span class="spec-pill" id="maxRentalPill" hidden><span class="spec-pill-icon" aria-hidden="true">◷</span><span id="maxRentalValue"></span></span>
-            <span class="spec-pill" id="transmissionPill" hidden><span class="spec-pill-icon" aria-hidden="true">⚙</span><span id="transmission"></span></span>
-            <span class="spec-pill" id="rentalModePill" hidden><span class="spec-pill-icon" aria-hidden="true">✦</span><span id="rentalMode"></span></span>
-            <span class="spec-pill" id="extraHourPill" hidden><span class="spec-pill-icon" aria-hidden="true">◷</span><span id="extraHourValue"></span></span>
+            <span class="spec-pill" id="seatsPill" hidden><span class="spec-pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 19.5c.8-3.2 3.6-5 7-5s6.2 1.8 7 5"/></svg></span><span class="spec-pill-text"><span id="seats"></span> seats</span></span>
+            <span class="spec-pill" id="colorPill" hidden><span class="spec-pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5c3.2 4.1 6 7.3 6 10.3a6 6 0 1 1-12 0c0-3 2.8-6.2 6-10.3z"/></svg></span><span class="spec-pill-text" id="colorValue"></span></span>
+            <span class="spec-pill" id="fuelPill" hidden><span class="spec-pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21.5v-15A2.5 2.5 0 0 1 6.5 4h5A2.5 2.5 0 0 1 14 6.5v15"/><path d="M2.8 21.5h12.4"/><path d="M14 9.5h1.6a2 2 0 0 1 2 2V16a1.7 1.7 0 0 0 3.4 0V9.7a2 2 0 0 0-.6-1.4L18.5 6"/><rect x="7" y="7.5" width="4" height="3.5" rx=".6"/></svg></span><span class="spec-pill-text" id="fuelValue"></span></span>
+            <span class="spec-pill" id="maxRentalPill" hidden><span class="spec-pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10.5h16M8.5 3.8v2.4M15.5 3.8v2.4"/></svg></span><span class="spec-pill-text" id="maxRentalValue"></span></span>
+            <span class="spec-pill" id="transmissionPill" hidden><span class="spec-pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 4.4v3M12 16.6v3M4.4 12h3M16.6 12h3M6.6 6.6l2.1 2.1M15.3 15.3l2.1 2.1M17.4 6.6l-2.1 2.1M8.7 15.3l-2.1 2.1"/></svg></span><span class="spec-pill-text" id="transmission"></span></span>
+            <span class="spec-pill" id="rentalModePill" hidden><span class="spec-pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="2.7"/><path d="M3.5 10.8h6M14.5 10.8h6M12 14.7v5.7"/></svg></span><span class="spec-pill-text" id="rentalMode"></span></span>
+            <span class="spec-pill" id="extraHourPill" hidden><span class="spec-pill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.3V12l3.1 2"/></svg></span><span class="spec-pill-text" id="extraHourValue"></span></span>
           </div>
         </section>
 
