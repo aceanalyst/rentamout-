@@ -1101,6 +1101,104 @@ body.rentamout-home #browse-categories{padding-top:12px!important}
 })();
 </script>
 
+<!-- Email capture popup: ₦5,000 off first rental (added 2026-12-26) -->
+<style>
+.rm-popup-overlay{position:fixed;inset:0;background:rgba(16,38,34,.55);display:none;align-items:center;justify-content:center;z-index:9999;padding:20px}
+.rm-popup-overlay.open{display:flex}
+.rm-popup{background:#fbfcf8;border-radius:24px;max-width:420px;width:100%;padding:34px 30px 28px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.28);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172f2d;text-align:center}
+.rm-popup-close{position:absolute;top:12px;right:14px;border:0;background:transparent;font-size:26px;line-height:1;color:#667873;cursor:pointer;padding:6px}
+.rm-popup-eyebrow{display:inline-block;background:#d7f36b;color:#24483c;font-size:12px;font-weight:700;letter-spacing:1.4px;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.rm-popup h2{margin:0 0 10px;font-size:30px;line-height:1.12;letter-spacing:-.5px}
+.rm-popup h2 .rm-amount{color:#176b5b}
+.rm-popup p{margin:0 0 20px;color:#4c5f5a;font-size:15px;line-height:1.5}
+.rm-popup form{display:flex;flex-direction:column;gap:12px}
+.rm-popup input[type=email]{width:100%;box-sizing:border-box;padding:15px 16px;border:1.5px solid #cfdcd4;border-radius:14px;font-size:16px;background:#fff;color:#172f2d;outline:none}
+.rm-popup input[type=email]:focus{border-color:#176b5b}
+.rm-popup button[type=submit]{width:100%;padding:15px 16px;border:0;border-radius:14px;background:#176b5b;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.rm-popup button[type=submit]:disabled{opacity:.6;cursor:wait}
+.rm-popup-small{margin:14px 0 0;font-size:12.5px;color:#8a9a94}
+.rm-popup-nothanks{display:inline-block;margin-top:12px;font-size:14px;color:#667873;text-decoration:underline;cursor:pointer;background:none;border:0}
+.rm-popup-error{display:none;margin:0 0 14px;color:#b3261e;font-size:14px}
+.rm-popup-code{display:inline-block;background:#eef6e9;border:2px dashed #176b5b;color:#123f35;font-size:26px;font-weight:800;letter-spacing:2px;padding:14px 26px;border-radius:14px;margin:4px 0 16px}
+</style>
+<div class="rm-popup-overlay" id="rmEmailPopup" role="dialog" aria-modal="true" aria-label="Get ₦5,000 off your first rental">
+  <div class="rm-popup">
+    <button class="rm-popup-close" id="rmPopupClose" aria-label="Close">&times;</button>
+    <div id="rmPopupMain">
+      <span class="rm-popup-eyebrow">HOLIDAY OFFER</span>
+      <h2>Get <span class="rm-amount">₦5,000 off</span> your first rental</h2>
+      <p>Join the RentAmOut list for weekend deals and new cars first. Enter your email and we&rsquo;ll show your discount code right away.</p>
+      <p class="rm-popup-error" id="rmPopupError"></p>
+      <form id="rmPopupForm" novalidate>
+        <input type="email" id="rmPopupEmail" placeholder="Your email address" autocomplete="email" required>
+        <button type="submit" id="rmPopupSubmit">Get my ₦5,000 code</button>
+      </form>
+      <button class="rm-popup-nothanks" id="rmPopupNoThanks">No thanks</button>
+      <p class="rm-popup-small">No spam. Unsubscribe anytime.</p>
+    </div>
+    <div id="rmPopupSuccess" style="display:none">
+      <span class="rm-popup-eyebrow">YOU&rsquo;RE IN</span>
+      <h2 id="rmPopupSuccessTitle">Here&rsquo;s your code</h2>
+      <div class="rm-popup-code">HOLIDAY5K</div>
+      <p>Mention this code on WhatsApp when you book and we&rsquo;ll take <strong>₦5,000 off</strong> your first rental. Screenshot it so you don&rsquo;t lose it.</p>
+      <button class="rm-popup-nothanks" id="rmPopupDone">Done</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='rm_email_popup_v1';
+  try{ if(localStorage.getItem(KEY)) return; }catch(e){}
+  var overlay=document.getElementById('rmEmailPopup');
+  function markSeen(){ try{ localStorage.setItem(KEY,'1'); }catch(e){} }
+  function close(){ overlay.classList.remove('open'); markSeen(); }
+  setTimeout(function(){ overlay.classList.add('open'); }, 8000);
+  document.getElementById('rmPopupClose').addEventListener('click',close);
+  document.getElementById('rmPopupNoThanks').addEventListener('click',close);
+  document.getElementById('rmPopupDone').addEventListener('click',close);
+  overlay.addEventListener('click',function(e){ if(e.target===overlay) close(); });
+  var form=document.getElementById('rmPopupForm');
+  var err=document.getElementById('rmPopupError');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var email=document.getElementById('rmPopupEmail').value.trim().toLowerCase();
+    err.style.display='none';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      err.textContent='Please enter a valid email address.';
+      err.style.display='block';
+      return;
+    }
+    var btn=document.getElementById('rmPopupSubmit');
+    btn.disabled=true; btn.textContent='One moment…';
+    fetch('https://ruadejhchqixmmvczgnj.supabase.co/rest/v1/email_subscribers',{
+      method:'POST',
+      headers:{
+        'apikey':'sb_publishable_QVBfWbirs8m9mjK8kjtxjg_5lISH340',
+        'Authorization':'Bearer sb_publishable_QVBfWbirs8m9mjK8kjtxjg_5lISH340',
+        'Content-Type':'application/json',
+        'Prefer':'return=minimal'
+      },
+      body:JSON.stringify({email:email,source:'homepage_popup'})
+    }).then(function(res){
+      if(res.status===201 || res.status===409){
+        if(res.status===409){
+          document.getElementById('rmPopupSuccessTitle').textContent='You’re already on the list';
+        }
+        document.getElementById('rmPopupMain').style.display='none';
+        document.getElementById('rmPopupSuccess').style.display='block';
+        markSeen();
+      }else{
+        throw new Error('status '+res.status);
+      }
+    }).catch(function(){
+      btn.disabled=false; btn.textContent='Get my ₦5,000 code';
+      err.textContent='Something went wrong. Please try again.';
+      err.style.display='block';
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
 
