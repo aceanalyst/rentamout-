@@ -1514,7 +1514,7 @@ const img=document.getElementById("rentamoutGlobalAvatarImage");if(img&&photo){i
 <div class="rm-support-panel" id="rmSupportPanel" role="dialog" aria-label="rentamout support">
   <div class="rm-support-head">
     <div class="rm-avatar">r</div>
-    <div><h3>rentamout support</h3><p>Instant answers · human on WhatsApp</p></div>
+    <div><h3>rentamout support</h3><p>Instant answers · real humans too</p></div>
     <button id="rmSupportClose" aria-label="Close support">&times;</button>
   </div>
   <div class="rm-support-msgs" id="rmSupportMsgs"></div>
@@ -1524,7 +1524,7 @@ const img=document.getElementById("rentamoutGlobalAvatarImage");if(img&&photo){i
     <button type="submit">Send</button>
   </form>
   <div class="rm-wa-row">
-    <a class="rm-wa-btn" id="rmSupportWa" href="https://wa.me/2347069329725?text=Hi%20rentamout%2C%20I%20need%20help" target="_blank" rel="noopener noreferrer">Chat on WhatsApp instead</a>
+    <a class="rm-wa-btn" id="rmSupportWa" href="https://wa.me/2347069329725?text=Hi%20rentamout%2C%20I%20need%20help" target="_blank" rel="noopener noreferrer">Talk to our team</a>
   </div>
 </div>
 <script>
@@ -1538,11 +1538,16 @@ const img=document.getElementById("rentamoutGlobalAvatarImage");if(img&&photo){i
 
   var TOPICS=[
     {k:['book','reserve','rent a car','how do i rent','hire'],
-     a:'Booking is easy:\n1. Pick a car you like\n2. Choose your plan (10 hours, 12 hours, 24 hours or airport transfer)\n3. Reserve it, then pay on WhatsApp to confirm.\n\nUnpaid reservations expire after 30 minutes, so pay quickly to lock your car.'},
+     a:'Booking is easy:
+1. Pick a car you like
+2. Choose your plan (10 hours, 12 hours, 24 hours or airport transfer)
+3. Reserve it, then complete payment at checkout to confirm.
+
+Unpaid reservations expire after 30 minutes, so pay quickly to lock your car.'},
     {k:['pay','payment','transfer','bank','card','cash'],
-     a:'Payment is on WhatsApp. After you reserve, tap "Pay on WhatsApp" and we\'ll confirm your booking in chat. There is a ₦2,000 processing fee on bookings.'},
+     a:'After you reserve, you\'ll complete payment at checkout and we\'ll confirm your booking right away. There is a ₦2,000 processing fee on bookings.'},
     {k:['discount','code','holiday5k','offer','promo','5000','5,000'],
-     a:'Yes! Use code HOLIDAY5K for ₦5,000 off your first rental. Mention it on WhatsApp when you pay and we\'ll deduct it.'},
+     a:'Yes! Use code HOLIDAY5K for ₦5,000 off your first rental. Mention it at checkout when you pay and we\'ll deduct it.'},
     {k:['chauffeur','driver','with driver'],
      a:'Many of our cars come with a professional chauffeur included — no security deposit needed for those. Use the "Driver" filter on the browse page to see chauffeur cars.'},
     {k:['self drive','self-drive','drive myself','without driver','deposit'],
@@ -1552,7 +1557,7 @@ const img=document.getElementById("rentamoutGlobalAvatarImage");if(img&&photo){i
     {k:['fuel','petrol','gas'],
      a:'It depends on the car. Some include fuel (the litres are shown on the car\'s page), on others you provide fuel. Check the car page before booking.'},
     {k:['extra hour','extra time','extend','more hours','late'],
-     a:'If you need more time, many cars show an extra-hour rate on their page. Message us on WhatsApp during your trip and we\'ll extend it for you.'},
+     a:'If you need more time, many cars show an extra-hour rate on their page. Contact our team during your trip and we\'ll extend it for you.'},
     {k:['city','cities','location','where','lagos','abuja','enugu','anambra','imo','owerri','awka'],
      a:'We have 50+ cars across Nigeria — Lagos, Abuja, Enugu, Anambra and Imo. Use the Location filter on the browse page to see cars near you.'},
     {k:['price','cost','how much','cheap'],
@@ -1560,9 +1565,9 @@ const img=document.getElementById("rentamoutGlobalAvatarImage");if(img&&photo){i
     {k:['list my car','list your car','earn','owner','host','my car'],
      a:'You can earn with your car on rentamout. Tap "List your car", add photos and your prices, and our team will verify it before it goes live.'},
     {k:['cancel','change','refund','reschedule'],
-     a:'To change or cancel a booking, message us on WhatsApp with your booking reference and we\'ll sort it out with you.'},
+     a:'To change or cancel a booking, contact our team with your booking reference and we\'ll sort it out with you.'},
     {k:['human','agent','person','whatsapp','call','phone','contact','talk'],
-     a:'Of course — tap the green "Chat on WhatsApp instead" button below and a human will help you there.'},
+     a:'Of course — tap the green "Talk to our team" button below and a human will help you.'},
     {k:['hello','hi','hey','good morning','good afternoon','good evening'],
      a:'Hello! 👋 How can I help — booking, payment, prices, or listing your car?'}
   ];
@@ -1589,11 +1594,11 @@ const img=document.getElementById("rentamoutGlobalAvatarImage");if(img&&photo){i
     });
     if(best){ botReply(best.a); }
     else{
-      var d=addMsg('I don\'t have an answer for that yet. Tap below to ask a human on WhatsApp — your question will be ready to send.','bot');
+      var d=addMsg('I don\'t have an answer for that yet. Tap below to talk to our team — your question will be ready to send.','bot');
       var link=document.createElement('a');
       link.href=WA+encodeURIComponent('Hi rentamout, I need help: '+q);
       link.target='_blank'; link.rel='noopener noreferrer';
-      link.textContent='Ask on WhatsApp →';
+      link.textContent='Talk to our team →';
       d.appendChild(document.createElement('br'));
       d.appendChild(link);
       msgs.scrollTop=msgs.scrollHeight;
