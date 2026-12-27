@@ -180,7 +180,7 @@ Preparing payment…
 </button>
 
 <p class="muted" id="paymentSafetyNote" hidden>
-Unpaid reservations expire automatically after 30 minutes, so send your booking on WhatsApp and complete payment before the deadline. If this reservation expires, return to available cars and create a new one. Only pay to the account details rentamout gives you in the official WhatsApp chat opened from this page.
+Send your booking on WhatsApp and our team will confirm availability before you complete payment. Only pay to the account details rentamout gives you in the official WhatsApp chat opened from this page.
 </p>
 </div>
 
@@ -459,8 +459,8 @@ async function loadReservation() {
 
     if (booking.status === "cancelled") {
       setStatus(
-        "Reservation expired or cancelled",
-        "This reservation cannot be paid. Unpaid reservations expire after 30 minutes. Return to available cars and create a new reservation if you still need the dates. If you already paid for this booking, do not pay again; contact support so the transaction can be checked."
+        "Reservation cancelled",
+        "This reservation cannot be paid. Return to available cars and create a new reservation if you still need the dates. If you already paid for this booking, do not pay again; contact support so the transaction can be checked."
       );
       setPaymentButton("Reservation unavailable", true);
       message.textContent =
@@ -499,7 +499,7 @@ async function loadReservation() {
     ) {
       setStatus(
         "Awaiting payment",
-        "Tap Pay on WhatsApp to send your booking details and complete payment there. Unpaid reservations expire automatically after 30 minutes, and you will need to create a new reservation if this one expires."
+        "Tap Pay on WhatsApp to send your booking details. Our team will confirm availability, then guide you to complete payment there."
       );
       document.getElementById("paymentSafetyNote").hidden = false;
       setPaymentButton("Pay on WhatsApp", false);
