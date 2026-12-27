@@ -1483,29 +1483,34 @@ const img=document.getElementById("rentamoutGlobalAvatarImage");if(img&&photo){i
 <script>(function(){const link=document.getElementById("rentamoutAdminDashboardLink");if(!link||!window.supabase?.createClient)return;const client=window.supabase.createClient("https://ruadejhchqixmmvczgnj.supabase.co","sb_publishable_QVBfWbirs8m9mjK8kjtxjg_5lISH340");async function sync(session){if(!session){link.hidden=true;return;}try{const {data,error}=await client.from("profiles").select("role").eq("id",session.user.id).maybeSingle();link.hidden=!!error||data?.role!=="admin";}catch(_){link.hidden=true;}}client.auth.getSession().then(({data,error})=>sync(error?null:data?.session||null)).catch(()=>link.hidden=true);client.auth.onAuthStateChange((_e,session)=>sync(session));})();</script>
 <!-- rentamout support chat (smart FAQ bot, added 2026-12-26) -->
 <style>
-.rm-support-btn{position:fixed;right:18px;bottom:18px;z-index:9990;display:flex;align-items:center;gap:9px;background:#176b5b;color:#fff;border:0;border-radius:999px;padding:14px 20px 14px 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 10px 28px rgba(10,40,32,.35)}
-.rm-support-btn svg{width:22px;height:22px;fill:#fff;flex:none}
-.rm-support-panel{position:fixed;right:18px;bottom:86px;z-index:9991;width:372px;max-width:calc(100vw - 24px);height:540px;max-height:calc(100dvh - 120px);background:#fbfcf8;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172f2d}
+.rm-support-btn{position:fixed;right:16px;bottom:16px;z-index:9990;display:flex;align-items:center;gap:8px;background:#176b5b;color:#fff;border:0;border-radius:999px;padding:13px 19px 13px 15px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 10px 28px rgba(10,40,32,.35)}
+.rm-support-btn svg{width:21px;height:21px;fill:#fff;flex:none}
+.rm-support-panel{position:fixed;right:16px;bottom:80px;z-index:9991;width:372px;max-width:calc(100vw - 24px);height:min(560px,calc(100dvh - 110px));background:#fbfcf8;border-radius:24px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172f2d}
 .rm-support-panel.open{display:flex}
-.rm-support-head{background:#176b5b;color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px}
-.rm-support-head .rm-avatar{width:40px;height:40px;border-radius:50%;background:#d7f36b;color:#123f35;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;flex:none}
-.rm-support-head h3{margin:0;font-size:16px}
-.rm-support-head p{margin:2px 0 0;font-size:12.5px;opacity:.85}
+.rm-support-head{background:#176b5b;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:11px;flex:none}
+.rm-support-head .rm-avatar{width:38px;height:38px;border-radius:50%;background:#d7f36b;color:#123f35;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:none}
+.rm-support-head h3{margin:0;font-size:15.5px}
+.rm-support-head p{margin:1px 0 0;font-size:12px;opacity:.85}
 .rm-support-head button{margin-left:auto;background:none;border:0;color:#fff;font-size:24px;line-height:1;cursor:pointer;padding:4px}
-.rm-support-msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px}
-.rm-msg{max-width:84%;padding:11px 14px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-line}
+.rm-support-msgs{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:9px}
+.rm-msg{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14px;line-height:1.45;white-space:pre-line}
 .rm-msg.bot{background:#eef3ec;border-bottom-left-radius:5px;align-self:flex-start}
 .rm-msg.user{background:#176b5b;color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
 .rm-msg a{color:#176b5b;font-weight:700}
-.rm-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
-.rm-chip{background:#fff;border:1.5px solid #cfdcd4;color:#24483c;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer}
+.rm-chips{display:flex;gap:7px;padding:8px 14px 10px;overflow-x:auto;flex:none;scrollbar-width:none}
+.rm-chips::-webkit-scrollbar{display:none}
+.rm-chip{background:#fff;border:1.5px solid #cfdcd4;color:#24483c;border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;flex:none}
 .rm-chip:hover{border-color:#176b5b}
-.rm-support-form{display:flex;gap:9px;padding:12px 14px;border-top:1px solid #e3eae2;background:#fff}
-.rm-support-form input{flex:1;box-sizing:border-box;padding:12px 14px;border:1.5px solid #cfdcd4;border-radius:999px;font-size:15px;outline:none;color:#172f2d}
+.rm-support-form{display:flex;gap:8px;padding:11px 14px;border-top:1px solid #e3eae2;background:#fff;flex:none}
+.rm-support-form input{flex:1;min-width:0;box-sizing:border-box;padding:11px 14px;border:1.5px solid #cfdcd4;border-radius:999px;font-size:15px;outline:none;color:#172f2d}
 .rm-support-form input:focus{border-color:#176b5b}
-.rm-support-form button{background:#176b5b;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:14.5px;font-weight:700;cursor:pointer}
-.rm-wa-row{padding:0 14px 14px;background:#fff}
-.rm-wa-btn{display:block;text-align:center;background:#25d366;color:#fff;text-decoration:none;font-weight:700;font-size:14.5px;padding:12px;border-radius:999px}
+.rm-support-form button{background:#176b5b;color:#fff;border:0;border-radius:999px;padding:11px 17px;font-size:14px;font-weight:700;cursor:pointer;flex:none}
+.rm-wa-row{padding:0 14px 13px;background:#fff;flex:none}
+.rm-wa-btn{display:block;text-align:center;background:#eef6e9;border:1.5px solid #176b5b;color:#123f35;text-decoration:none;font-weight:700;font-size:14px;padding:11px;border-radius:999px}
+@media(max-width:640px){
+  .rm-support-panel{left:12px;right:12px;bottom:12px;width:auto;height:min(78dvh,620px);border-radius:26px}
+  .rm-support-btn{right:14px;bottom:14px}
+}
 </style>
 <button class="rm-support-btn" id="rmSupportBtn" aria-label="Open support chat">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
