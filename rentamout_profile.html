@@ -219,7 +219,7 @@ function initials(name){return (name||"Rentamout Member").trim().split(/\s+/).sl
   window.rentamoutCurrentUser=user;
   $("accountMenuUser").textContent=name+" · "+(user.email||"");
   $("profileContent").hidden=false;
-  if(profile.role==="admin")$("accountAdminDashboardLink").hidden=false;
+  if(profile.role==="admin")$("rentamoutAdminDashboardLink").hidden=false;
   $("loading").hidden=true;
  }catch(error){console.error(error);$("loading").textContent="Could not load your profile. Please refresh and try again.";}
 })();
